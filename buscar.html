@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loja de Games - Buscar</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="topo">
+        <span class="logo">Loja de Games</span>
+        <nav>
+            <a href="index.html">Catálogo</a>
+            <a href="lab.html">Laboratório</a>
+            <a href="buscar.html" class="ativo">Buscar</a>
+        </nav>
+    </header>
+
+    <main class="pagina">
+        <div class="cartao estreito">
+            <h1>Buscar jogo por ID</h1>
+            <br>
+
+            <!-- O JavaScript escreve aqui os avisos -->
+            <p id="mensagem" class="mensagem"></p>
+
+            <label for="campo-id">ID do jogo</label>
+            <input type="number" id="campo-id" placeholder="Ex: 1">
+            <button id="btn-buscar" class="btn btn-bloco">Buscar</button>
+
+            <!-- O JavaScript escreve aqui o jogo encontrado -->
+            <div id="resultado"></div>
+        </div>
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/buscar.js"></script>
+</body>
+</html>

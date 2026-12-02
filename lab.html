@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loja de Games - Laboratório</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="topo">
+        <span class="logo">Loja de Games</span>
+        <nav>
+            <a href="index.html">Catálogo</a>
+            <a href="lab.html" class="ativo">Laboratório</a>
+            <a href="buscar.html">Buscar</a>
+        </nav>
+    </header>
+
+    <main class="pagina">
+        <h1>Laboratório de Conexão</h1>
+        <br>
+        <p>Cada botão chama uma função do arquivo <b>js/lab.js</b>. Há um defeito escondido em cada passo.
+           Clique, veja o que aparece, e conserte. Faça na ordem de 1 a 5.</p>
+        <br>
+
+        <div class="cartao">
+            <h2>Passo 1 — Listar os jogos (GET)</h2>
+            <button class="btn" onclick="passo1()">Executar passo 1</button>
+            <p id="saida-1" class="mensagem"></p>
+        </div>
+        <br>
+        <div class="cartao">
+            <h2>Passo 2 — Criar um jogo de teste (POST)</h2>
+            <button class="btn" onclick="passo2()">Executar passo 2</button>
+            <p id="saida-2" class="mensagem"></p>
+        </div>
+        <br>
+        <div class="cartao">
+            <h2>Passo 3 — Buscar o jogo criado (GET por id)</h2>
+            <button class="btn" onclick="passo3()">Executar passo 3</button>
+            <p id="saida-3" class="mensagem"></p>
+        </div>
+        <br>
+        <div class="cartao">
+            <h2>Passo 4 — Mudar o preço do jogo (PUT)</h2>
+            <button class="btn" onclick="passo4()">Executar passo 4</button>
+            <p id="saida-4" class="mensagem"></p>
+        </div>
+        <br>
+        <div class="cartao">
+            <h2>Passo 5 — Excluir o jogo (DELETE)</h2>
+            <button class="btn" onclick="passo5()">Executar passo 5</button>
+            <p id="saida-5" class="mensagem"></p>
+        </div>
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/lab.js"></script>
+</body>
+</html>
