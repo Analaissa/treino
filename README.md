@@ -20,12 +20,10 @@ Neste repositório está o front-end da Loja de Games, que já funciona, e três
 ## O que você precisa antes de começar
 
 - **Git** instalado (`git --version` no terminal).
+- **Python 3.10 ou mais novo** (`python --version`).
 - **VS Code** com a extensão **Live Server**.
-- A **API da Loja de Games** (Módulo 4) funcionando no seu computador, com:
-  - CORS liberado;
-  - rotas `GET`, `POST`, `PUT` e `DELETE` em `/jogos/` (e `GET /jogos/{id}`);
-  - rotas `GET` e `POST` em `/plataformas/`;
-  - pelo menos **uma plataforma com id 1** e **um jogo** cadastrados.
+
+A API da Loja de Games já vem neste repositório, na pasta `loja-games-api`.
 
 ---
 
@@ -35,8 +33,8 @@ Neste repositório está o front-end da Loja de Games, que já funciona, e três
 2. Clone o **seu fork** (troque `SEU-USUARIO` pelo seu nome de usuário):
 
 ```bash
-git clone https://github.com/MMVonnSeek/treino.git
-cd treino
+git clone https://github.com/SEU-USUARIO/NOME-DO-REPOSITORIO.git
+cd NOME-DO-REPOSITORIO
 ```
 
 3. Abra a pasta no VS Code:
@@ -45,18 +43,46 @@ cd treino
 code .
 ```
 
-## Passo 2 — Ligar tudo
+## Passo 2 — Ligar a API
 
-1. Ligue a sua API (na pasta do Módulo 4):
+No terminal, dentro da pasta do repositório:
 
 ```bash
+cd loja-games-api
+python -m venv venv
+```
+
+Ative o ambiente virtual:
+
+```bash
+# Windows (PowerShell ou CMD)
+venv\Scripts\activate
+
+# Linux ou Mac
+source venv/bin/activate
+```
+
+Instale as dependências e ligue a API:
+
+```bash
+pip install -r requirements.txt
 uvicorn main:app --reload
 ```
 
-2. No VS Code, clique com o botão direito em `frontend/index.html` e escolha **Open with Live Server**.
-3. Confira: o catálogo deve mostrar os jogos do seu banco. Se aparecer uma mensagem vermelha, a API não está ligada ou o CORS não está liberado.
+Abra `http://127.0.0.1:8000/docs` no navegador. Se a página do Swagger aparecer, a API está no ar. **Deixe este terminal aberto** durante todas as atividades.
 
-> O endereço da API fica em `frontend/js/config.js` (`http://127.0.0.1:8000`). Se a sua API usa outra porta, altere só ali.
+## Passo 3 — Cadastrar os dados iniciais
+
+O banco começa vazio, e as atividades precisam de dados. Faça pelo próprio front-end:
+
+1. No VS Code, clique com o botão direito em `frontend/plataformas.html` e escolha **Open with Live Server**.
+2. Cadastre uma plataforma (por exemplo, `PlayStation 5`). **Ela precisa ser a primeira**, porque assim recebe o **id 1**, que o laboratório usa.
+3. Abra **Novo jogo** no menu, cadastre um jogo e escolha essa plataforma.
+4. Abra o **Catálogo** (`index.html`): o jogo deve aparecer na tabela.
+
+> O endereço da API fica em `frontend/js/config.js` (`http://127.0.0.1:8000`). Se a sua API usar outra porta, altere só ali.
+
+> Se você apagar o arquivo do banco para recomeçar, repita este passo para ter de novo uma plataforma com id 1.
 
 ---
 
@@ -66,6 +92,12 @@ uvicorn main:app --reload
 .
 ├── README.md
 ├── respostas.md              ← Atividade 1 (você preenche)
+├── loja-games-api/           API pronta (FastAPI), você não mexe
+│   ├── main.py
+│   ├── database.py
+│   ├── models.py
+│   ├── routers/
+│   └── requirements.txt
 └── frontend/
     ├── index.html            catálogo de jogos
     ├── cadastrar_jogo.html   cadastrar e editar jogo
@@ -83,7 +115,7 @@ uvicorn main:app --reload
         └── buscar.js         ← Atividade 3: você ESCREVE (está vazio)
 ```
 
-O HTML e o CSS já estão prontos. Você só mexe nos arquivos de JavaScript indicados em cada atividade.
+O HTML, o CSS e a API já estão prontos. Você só mexe nos arquivos indicados em cada atividade.
 
 ---
 
@@ -247,7 +279,7 @@ tabela.appendChild(linha);
 
 | O que aparece | Causa mais provável | O que fazer |
 |---|---|---|
-| `Failed to fetch` | API desligada ou porta errada | Ligar o uvicorn; conferir `config.js` |
+| `Failed to fetch` | API desligada ou porta errada | Ligar o uvicorn (Passo 2); conferir `config.js` |
 | `blocked by CORS policy` | CORS não liberado | Adicionar `CORSMiddleware` no `main.py` |
 | `Promise` ou `undefined` na tela | Faltou `await` | Colocar `await` no `fetch` e no `.json()` |
 | Erro 404 | Rota errada ou id que não existe | Comparar com o Swagger; ver a barra `/` |
