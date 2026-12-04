@@ -14,7 +14,7 @@ function mostrar(n, texto, deuCerto) {
 // PASSO 1 — listar os jogos (GET)
 async function passo1() {
     const resposta = await fetch(API_URL + "/jogos/");
-    const jogos = resposta.json();
+    const jogos = await resposta.json();
     mostrar(1, "A API tem " + jogos.length + " jogos.", true);
 }
 
@@ -24,6 +24,7 @@ async function passo2() {
 
     const resposta = await fetch(API_URL + "/jogos/", {
         method: "POST",
+        headers: {"Content-type": "application/json"},
         body: JSON.stringify(dados),
     });
 
@@ -43,7 +44,7 @@ async function passo3() {
         return;
     }
 
-    const resposta = await fetch(API_URL + "/jogos" + idLab);
+    fetch(API_URL + "/jogos" + idLab);
 
     if (resposta.ok) {
         const jogo = await resposta.json();
@@ -65,7 +66,7 @@ async function passo4() {
     const resposta = await fetch(API_URL + "/jogos/" + idLab, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: dados,
+        body: JSON.stringify(dados),
     });
 
     if (resposta.ok) {
@@ -84,7 +85,7 @@ async function passo5() {
     }
 
     const resposta = await fetch(API_URL + "/jogos/" + idLab, {
-        method: "POST",
+        method: "DELETE",
     });
 
     if (resposta.ok) {
